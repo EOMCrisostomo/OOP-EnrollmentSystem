@@ -6,18 +6,15 @@ import org.example.service.InstructorRegistration;
 import org.example.service.StudentRegistrationimpl;
 import org.example.model.CampusRegistrar;
 
+import javax.swing.plaf.IconUIResource;
 import java.util.Scanner;//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 // + public | - private | # protected | ~ package private
     Scanner scan = new Scanner(System.in);
-        CourseRegistrationImpl cRegister = new CourseRegistrationImpl();
-        StudentRegistrationimpl sRegister = new StudentRegistrationimpl();
         InstructorRegistration iRegister = new InstructorRegistration();
-
-
-        CampusRegistrar campusRegistrar = new CampusRegistrar(sRegister, cRegister);
+        CampusRegistrar campusRegistrar = new CampusRegistrar(new StudentRegistrationimpl(), new CourseRegistrationImpl());
         Student s = new Student();
         Instructor i = new Instructor();
         boolean end = false;
@@ -30,7 +27,8 @@ public class Main {
                 case 1:
                     boolean back = false;
                     while (!back) {
-                        System.out.print("\n[1] Save Course \n[2] Display Course \n[3] Update Course \n[4] Remove Course\n[5] Back \nEnter Choice: ");
+                        System.out.print("\n[1] Save Course \n[2] Display Course \n[3] Update Course \n[4] Remove Course" +
+                                "\n[5] Back \nEnter Choice: ");
                         choice = scan.nextInt();
                         switch (choice) {
                             case 1:

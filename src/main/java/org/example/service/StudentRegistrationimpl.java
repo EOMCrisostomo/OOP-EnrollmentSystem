@@ -3,9 +3,11 @@ import org.example.model.Student;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
 public class StudentRegistrationimpl implements StudentRegistration{
     Scanner scan = new Scanner(System.in);
     private ArrayList<Student> studentArrayList = new ArrayList();
+    TuitionFeePayment pay = new TuitionFeePayment();
 
     public void addStudent (){
         System.out.print("Enter Program: ");
@@ -40,5 +42,8 @@ public class StudentRegistrationimpl implements StudentRegistration{
             }
         }
         return "Error";
+    }
+    public void Payment(double amount){
+        pay.makePayment(amount);
     }
 }
