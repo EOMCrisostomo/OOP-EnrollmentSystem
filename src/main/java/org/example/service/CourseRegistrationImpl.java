@@ -12,29 +12,29 @@ public class CourseRegistrationImpl implements CourseRegistration{
         String program = scan.next();
         System.out.print("Enter Course Name: ");
         String name = scan.next();
-        System.out.print("Enter Course ID: ");
-        int ID = scan.nextInt();
-        courseArrayList.add(new Course(ID, name, program));
+        System.out.print("Enter Course Code: ");
+        int courseCode = scan.nextInt();
+        courseArrayList.add(new Course(courseCode, name, program));
 }
     public void displayAll(){
         System.out.println(courseArrayList);
     }
 
-    public void updateCourse (int ID){
+    public void updateCourse (int courseCode){
         for (int i = 0; i < courseArrayList.size(); i++){
-            if(courseArrayList.get(i).getId() == (ID)){
+            if(courseArrayList.get(i).getId() == (courseCode)){
                 System.out.print("Enter Program: ");
                 String program = scan.next();
                 System.out.print("Enter Course Name: ");
                 String name = scan.next();
-                courseArrayList.set(i, new Course(ID, name, program));
+                courseArrayList.set(i, new Course(courseCode, name, program));
                 break;
             }
         }
     }
-    public String removeCourse (int ID){
+    public String removeCourse (int courseCode){
         for (int i = 0; i < courseArrayList.size(); i++){
-            if(courseArrayList.get(i).getId() == (ID)){
+            if(courseArrayList.get(i).getId() == (courseCode)){
             courseArrayList.remove(i);
             return "Successfully Deleted";
             }

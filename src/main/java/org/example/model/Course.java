@@ -1,45 +1,47 @@
 package org.example.model;
 
 public class Course{
-    private String name;
+    private String courseName;
     private String program;
     private int id;
 
-    public Course (int id, String name, String program){
+    public Course (int id, String courseName, String program){
         this.id = id;
-        this.name = name;
+        this.courseName = courseName;
         this.program = program;
     }
 
     //   Program
-    public String getProgram (){
+    public String getProgram(){
         return program;
     }
 
-    public void setProgram (String program){
+    public void setProgram(String program){
         this.program = program;
     }
 
     public int getId() {
         return id;
     }
+
     public void setId(int id) {
         this.id = id;
     }
-    public String getName(){
-        return name;
+
+    public String getCourseName(){
+        return courseName;
     }
 
-    public void setName(){
-        this.name = name;
+    public void setCourseName(){
+        this.courseName = courseName;
     }
 
 
     public String toString() {
         return "Course{" +
-                "courseID=" + id +
-                ", courseName='" + name + '\'' +
-                ", program='" + program + '\'' +
+                "courseID=" + getId() +
+                ", courseName='" + getCourseName() + '\'' +
+                ", program='" + getProgram() + '\'' +
                 '}';
     }
 }
