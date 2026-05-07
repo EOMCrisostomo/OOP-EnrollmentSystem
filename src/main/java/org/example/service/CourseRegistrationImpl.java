@@ -17,8 +17,13 @@ public class CourseRegistrationImpl implements CourseRegistration{
         courseArrayList.add(new Course(courseCode, name, program));
 }
     public void displayAll(){
-        System.out.println(courseArrayList);
+        if (courseArrayList.isEmpty()){
+            System.out.println("-==Course is Empty==-");
+        } else {
+            System.out.println(courseArrayList);
+        }
     }
+
 
     public void updateCourse (int courseCode){
         for (int i = 0; i < courseArrayList.size(); i++){
@@ -28,6 +33,7 @@ public class CourseRegistrationImpl implements CourseRegistration{
                 System.out.print("Enter Course Name: ");
                 String name = scan.next();
                 courseArrayList.set(i, new Course(courseCode, name, program));
+                System.out.println("Course Successfully Updated!");
                 break;
             }
         }
