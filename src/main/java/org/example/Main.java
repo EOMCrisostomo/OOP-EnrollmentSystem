@@ -2,18 +2,17 @@ package org.example;
 import org.example.model.Instructor;
 import org.example.model.Student;
 import org.example.service.CourseRegistrationImpl;
-import org.example.service.InstructorRegistration;
+import org.example.service.InstructorRegisImpl;
 import org.example.service.StudentRegistrationimpl;
 import org.example.model.CampusRegistrar;
 
-import javax.swing.plaf.IconUIResource;
 import java.util.Scanner;//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 // + public | - private | # protected | ~ package private
     Scanner scan = new Scanner(System.in);
-        InstructorRegistration iRegister = new InstructorRegistration();
+        InstructorRegisImpl iRegister = new InstructorRegisImpl();
         CampusRegistrar campusRegistrar = new CampusRegistrar(new StudentRegistrationimpl(), new CourseRegistrationImpl());
         Student s = new Student();
         Instructor i = new Instructor();
@@ -39,13 +38,13 @@ public class Main {
                                 break;
                             case 3:
                                 System.out.print("Enter Course ID: ");
-                                int ID = scan.nextInt();
-                                campusRegistrar.updateCourse(ID);
+                                String courseCode = scan.next();
+                                campusRegistrar.updateCourse(courseCode);
                                 break;
                             case 4:
                                 System.out.print("Enter Course ID: ");
-                                ID = scan.nextInt();
-                                campusRegistrar.removeCourse(ID);
+                                courseCode = scan.next();
+                                campusRegistrar.removeCourse(courseCode);
                                 break;
                             case 5:
                                 back = true;

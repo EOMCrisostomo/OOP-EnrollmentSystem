@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Section {
     private String section;
-    private String sectionCode;
+    private int sectionCode;
     private int maxCap;
     private String deptID;
     private Instructor instructor;
@@ -14,7 +14,7 @@ public class Section {
         this.enrolledStudents = new ArrayList<>();
     }
 
-    public Section(String sectionCode, String section, int maxCap, String deptID){
+    public Section(int sectionCode, String section, int maxCap, String deptID){
         this.sectionCode = sectionCode;
         this.section = section;
         this.maxCap = maxCap;
@@ -30,11 +30,11 @@ public class Section {
         this.section = section;
     }
 
-    public String getSectionCode() {
+    public int getSectionCode() {
         return sectionCode;
     }
 
-    public void setSectionCode(String sectionCode) {
+    public void setSectionCode(int sectionCode) {
         this.sectionCode = sectionCode;
     }
 

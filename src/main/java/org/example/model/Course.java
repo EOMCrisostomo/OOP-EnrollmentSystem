@@ -3,12 +3,14 @@ package org.example.model;
 public class Course{
     private String courseName;
     private String program;
-    private int id;
+    private String courseCode;
+    private int units;
 
-    public Course (int id, String courseName, String program){
-        this.id = id;
+    public Course (String courseCode, String courseName, String program, int units){
+        this.courseCode = courseCode;
         this.courseName = courseName;
         this.program = program;
+        this.units = units;
     }
 
     //   Program
@@ -20,28 +22,37 @@ public class Course{
         this.program = program;
     }
 
-    public int getId() {
-        return id;
+    public String getCourseCode() {
+        return courseCode;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
     }
 
     public String getCourseName(){
         return courseName;
     }
 
-    public void setCourseName(){
+    public void setCourseName(String courseName){
         this.courseName = courseName;
     }
 
+    public int getUnits() {
+        return units;
+    }
 
+    public void setUnits(int units) {
+        this.units = units;
+    }
+
+    @Override
     public String toString() {
         return "Course{" +
-                "courseID=" + getId() +
-                ", courseName='" + getCourseName() + '\'' +
-                ", program='" + getProgram() + '\'' +
+                "courseName='" + courseName + '\'' +
+                ", program='" + program + '\'' +
+                ", id=" + courseCode +
+                ", units=" + units +
                 '}';
     }
 }

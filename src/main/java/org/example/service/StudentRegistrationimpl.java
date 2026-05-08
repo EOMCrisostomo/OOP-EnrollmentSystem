@@ -11,7 +11,7 @@ public class StudentRegistrationimpl implements StudentRegistration{
     private final ArrayList<Student> students = new ArrayList();
 
     public void addStudent (){
-        System.out.println("Enter Student ID: ");
+        System.out.print("Enter Student ID: ");
         int id = scan.nextInt();
         scan.nextLine();
         for (Student s : students){
@@ -20,13 +20,12 @@ public class StudentRegistrationimpl implements StudentRegistration{
                 return;
             }
         }
-        System.out.println("Enter Student Name: ");
+        System.out.print("Enter Student Name: ");
         String name = scan.nextLine();
-        System.out.println("Enter Student Program: ");
+        System.out.print("Enter Student Program: ");
         String program = scan.nextLine();
-        Student student = new Student(id, name, program);
-        students.add(student);
-        System.out.println("Successfully addedd student: " + student);
+        students.add(new Student(id, name, program));
+        System.out.println("Successfully added student: " + students);
     }
     public void displayAll(){
         if (students.isEmpty()) {
@@ -46,9 +45,9 @@ public class StudentRegistrationimpl implements StudentRegistration{
             return;
         }
         try{
-            System.out.println("Enter new Name: ");
+            System.out.print("Enter new Name: ");
             String name = scan.nextLine();
-            System.out.println("Enter new Program: ");
+            System.out.print("Enter new Program: ");
             String program = scan.nextLine();
             student.setName(name);
             student.setProgram(program);

@@ -17,11 +17,11 @@ public class Instructor extends Person {
         this.course = course;
     }
 
-    public String getCourse (String course){
+    public String getCourse (){
         return course;
     }
 
-    public void setCourse (){
+    public void setCourse (String course){
         this.course = course;
     }
 }

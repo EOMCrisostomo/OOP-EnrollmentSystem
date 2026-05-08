@@ -38,11 +38,11 @@ public class CampusRegistrar {
         courseRegistration.displayAll();
     }
 
-    public void updateCourse(int id){
+    public void updateCourse(String id){
         courseRegistration.updateCourse(id);
     }
 
-    public String removeCourse(int id){
+    public String removeCourse(String id){
         courseRegistration.removeCourse(id);
         return "Removed Course";
     }
