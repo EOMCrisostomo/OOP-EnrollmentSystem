@@ -1,9 +1,7 @@
 package org.example;
 import org.example.model.Instructor;
 import org.example.model.Student;
-import org.example.service.CourseRegistrationImpl;
-import org.example.service.InstructorRegisImpl;
-import org.example.service.StudentRegistrationimpl;
+import org.example.service.*;
 import org.example.model.CampusRegistrar;
 
 import java.util.Scanner;//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -12,8 +10,7 @@ public class Main {
     public static void main(String[] args) {
 // + public | - private | # protected | ~ package private
     Scanner scan = new Scanner(System.in);
-        InstructorRegisImpl iRegister = new InstructorRegisImpl();
-        CampusRegistrar campusRegistrar = new CampusRegistrar(new StudentRegistrationimpl(), new CourseRegistrationImpl());
+        CampusRegistrar campusRegistrar = new CampusRegistrar(new StudentRegistrationimpl(), new CourseRegistrationImpl(), new InstructorRegisImpl(), new EnrollmentServiceImpl(), new TuitionFeePaymentImpl());
         Student s = new Student();
         Instructor i = new Instructor();
         boolean end = false;
@@ -60,7 +57,7 @@ public class Main {
                         choice = scan.nextInt();
                         switch (choice) {
                             case 1:
-                                campusRegistrar.addStudent(new Student());
+                                campusRegistrar.addStudent();
                                 break;
                             case 2:
                                 campusRegistrar.displayStudents();
@@ -85,30 +82,44 @@ public class Main {
                     break;
 
                 case 3:
-                    back = true;
+                    back = false;
                     while (!back) {
-                        System.out.print("\n[1] Save Instructor \n[2] Display Instructor \n[3] Update Instructor \n[4] Remove Instructor \n[5] Exit\nEnter Choice: ");
+                        System.out.print("\n[1] Save Instructor \n[2] Display Instructor \n[3] Update Instructor \n[4] Remove Instructor \n[5] Assign Instructor\n[6] Show Instructor Details\n[7] Show Main Task\n[8] Exit\nEnter Choice: ");
                         choice = scan.nextInt();
                         switch (choice) {
                             case 1:
-                                iRegister.addInstructor();
+                                campusRegistrar.addInstructor();
                                 break;
                             case 2:
-                                iRegister.displayAll();
+                                campusRegistrar.displayInstructors();
                                 break;
                             case 3:
-                                System.out.print("Enter Student ID: ");
+                                System.out.print("Enter Instructor ID: ");
                                 int ID = scan.nextInt();
-                                iRegister.updateInstructor(ID);
+                                campusRegistrar.updateInstructor(ID);
                                 break;
                             case 4:
-                                System.out.print("Enter Student ID: ");
+                                System.out.print("Enter Instructor ID: ");
                                 ID = scan.nextInt();
-                                iRegister.removeInstructor(ID);
+                                campusRegistrar.removeInstructor(ID);
                                 break;
                             case 5:
-                                i.mainTask();
+                                System.out.println("-==Assign Instructor to Section==-");
+                                System.out.print("Enter Instructor ID: ");
+                                int id = scan.nextInt();
+                                System.out.print("Enter Section Code: ");
+                                int code = scan.nextInt();
+                                campusRegistrar.assignInstuctor(id, code);
+                                break;
                             case 6:
+                                System.out.println("Enter Instructor ID: ");
+                                id = scan.nextInt();
+                                campusRegistrar.instructordetails(id);
+                                break;
+                            case 7:
+                                i.mainTask();
+                                break;
+                            case 8:
                                 back = true;
                                 break;
                         }

@@ -24,8 +24,9 @@ public class StudentRegistrationimpl implements StudentRegistration{
         String name = scan.nextLine();
         System.out.print("Enter Student Program: ");
         String program = scan.nextLine();
-        students.add(new Student(id, name, program));
-        System.out.println("Successfully added student: " + students);
+        Student student = new Student(id, name, program);
+        students.add(student);
+        System.out.println("Successfully added student: " + student);
     }
     public void displayAll(){
         if (students.isEmpty()) {

@@ -13,7 +13,7 @@ public class Instructor extends Person {
     }
 
     public Instructor(int id, String name, String course){
-        super();
+        super(id, name);
         this.course = course;
     }
 
@@ -23,5 +23,14 @@ public class Instructor extends Person {
 
     public void setCourse (String course){
         this.course = course;
+    }
+
+    @Override
+    public String toString() {
+        return "Instructor{" +
+                "name='" + getName() + '\'' +
+                "id='" + getId() + '\'' +
+                "course='" + course + '\'' +
+                '}';
     }
 }

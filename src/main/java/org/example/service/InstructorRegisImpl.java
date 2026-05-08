@@ -13,7 +13,7 @@ public class InstructorRegisImpl implements InstructorRegis{
     private List<Section> allSections;
 
     public void addInstructor (){
-        System.out.print("Enter Insructor ID: ");
+        System.out.print("Enter Instructor ID: ");
         int id = scan.nextInt();
         for (Instructor i : instructors){
             if (i.getId() == id){
@@ -21,12 +21,13 @@ public class InstructorRegisImpl implements InstructorRegis{
                 return;
             }
         }
-        System.out.print("Enter Instrucor Name: ");
+        System.out.print("Enter Instructor Name: ");
         String name = scan.next();
         System.out.print("Enter Course: ");
         String course = scan.next();
-        instructors.add(new Instructor(id, name, course));
-        System.out.println("Instructor Added Successfully! " + instructors);
+        Instructor instructor = new Instructor(id, name, course);
+        instructors.add(instructor);
+        System.out.println("Instructor Added Successfully! " + instructor);
     }
 
     @Override
@@ -65,11 +66,12 @@ public class InstructorRegisImpl implements InstructorRegis{
         }
         try{
             System.out.print("Enter New Name: ");
-            String name = scan.nextLine();
+            String name = scan.next();
             System.out.print("Enter New Course: ");
-            String course = scan.nextLine();
+            String course = scan.next();
             instructor.setName(name);
             instructor.setCourse(course);
+            System.out.println("Instructor Updated Successfully " + instructor);
         }catch (Exception e){
             System.out.println("Invalid input!");
         }
@@ -78,10 +80,10 @@ public class InstructorRegisImpl implements InstructorRegis{
         Instructor instructor = findById(id);
         if (instructor != null){
             instructors.remove(instructor);
-            System.out.println("Instructor: " + id + "Removed Successfully!");
+            System.out.println("Instructor [" + id + "] Removed Successfully!");
             return true;
         }
-        System.out.println("Instructor: " + id + " not found");
+        System.out.println("Instructor [" + id + "] not found");
         return false;
     }
 
