@@ -30,7 +30,7 @@ public class Student extends Person{
         return "Student{" +
                 "studentID=" + getId() +
                 ", studentName='" + getName() + '\'' +
-                ", program='" + program + '\'' +
+                ", program='" + getProgram() + '\'' +
                 '}';
     }
 }
