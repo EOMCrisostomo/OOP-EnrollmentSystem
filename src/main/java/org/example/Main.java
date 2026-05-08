@@ -33,7 +33,6 @@ public class Main {
                         switch (choice) {
                             case 1:
                                 campusRegistrar.addCourse();
-                                campusRegistrar.displayCourses();
                                 break;
                             case 2:
                                 campusRegistrar.displayCourses();
@@ -62,7 +61,7 @@ public class Main {
                         choice = scan.nextInt();
                         switch (choice) {
                             case 1:
-                                campusRegistrar.addStudent();
+                                campusRegistrar.addStudent(new Student());
                                 break;
                             case 2:
                                 campusRegistrar.displayStudents();

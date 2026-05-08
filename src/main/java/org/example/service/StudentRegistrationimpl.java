@@ -1,49 +1,81 @@
 package org.example.service;
 import org.example.model.Student;
+
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 
 public class StudentRegistrationimpl implements StudentRegistration{
     Scanner scan = new Scanner(System.in);
-    private ArrayList<Student> studentArrayList = new ArrayList();
-    TuitionFeePayment pay = new TuitionFeePayment();
+    private final ArrayList<Student> students = new ArrayList();
 
     public void addStudent (){
-        System.out.print("Enter Program: ");
-        String program = scan.next();
-        System.out.print("Enter Student ID: ");
+        System.out.println("Enter Student ID: ");
         int id = scan.nextInt();
-        System.out.print("Enter Student Name: ");
-        String name = scan.next();
-        studentArrayList.add(new Student(id, name, program));
+        scan.nextLine();
+        for (Student s : students){
+            if (s.getId() == id){
+                System.out.println("Student ID [" + id + "] Already Exists!");
+                return;
+            }
+        }
+        System.out.println("Enter Student Name: ");
+        String name = scan.nextLine();
+        System.out.println("Enter Student Program: ");
+        String program = scan.nextLine();
+        Student student = new Student(id, name, program);
+        students.add(student);
+        System.out.println("Successfully addedd student: " + student);
     }
     public void displayAll(){
-        System.out.println(studentArrayList);
+        if (students.isEmpty()) {
+            System.out.println("No Students Currently Registered");
+        } else {
+            for (Student s : students) {
+                System.out.println(" " + s);
+            }
+        }
     }
 
+
     public void updateStudent (int id){
-        for (int i = 0; i < studentArrayList.size(); i++){
-            if(studentArrayList.get(i).getId() == (id)){
-                System.out.print("Enter Program: ");
-                String program = scan.next();
-                System.out.print("Enter Student Name: ");
-                String name = scan.next();
-                studentArrayList.set(i, new Student(id, name, program));
-                break;
-            }
+        Student student = findById(id);
+        if (student == null){
+            System.out.println("Student with ID " + id + " not found!");
+            return;
+        }
+        try{
+            System.out.println("Enter new Name: ");
+            String name = scan.nextLine();
+            System.out.println("Enter new Program: ");
+            String program = scan.nextLine();
+            student.setName(name);
+            student.setProgram(program);
+            System.out.println("Successfully Updated student: " + student);
+        } catch (Exception e) {
+            System.out.println("Error Invalid Input");
         }
     }
-    public String removeStudent (int id){
-        for (int i = 0; i < studentArrayList.size(); i++){
-            if(studentArrayList.get(i).getId() == (id)){
-                studentArrayList.remove(i);
-                return "Successfully Deleted";
-            }
+    public Boolean removeStudent (int id){
+        Student student = findById(id);
+        if (student != null){
+            students.remove(student);
+            System.out.println("Successfully Removed Student: " + student);
+            return true;
         }
-        return "Error";
+        System.out.println("Student with ID: " + id + " Was not found.");
+        return false;
     }
-    public void Payment(double amount){
-        pay.makePayment(amount);
+
+    public List<Student> getAllStudents() {
+        return new ArrayList<>(students);
+    }
+
+    public Student findById(int id) {
+        for (Student s : students){
+            if (s.getId()==id) return s;
+        }
+        return null;
     }
 }

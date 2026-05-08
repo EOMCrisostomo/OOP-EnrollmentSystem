@@ -1,5 +1,4 @@
 package org.example.model;
-import org.example.model.Student;
 import org.example.service.CourseRegistration;
 import org.example.service.StudentRegistration;
 
@@ -12,9 +11,8 @@ public class CampusRegistrar {
         this.courseRegistration = courseRegistration;
     }
 
-    public String addStudent(){
+    public void addStudent(Student student){
         registration.addStudent();
-        return "Success";
     }
 
     public void displayStudents(){
@@ -25,9 +23,9 @@ public class CampusRegistrar {
         registration.updateStudent(id);
     }
 
-    public String removeStudent(int id){
+    public Boolean removeStudent(int id){
         registration.removeStudent(id);
-        return "Removed Student";
+        return true;
     }
 
 
