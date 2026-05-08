@@ -25,12 +25,4 @@ public class Student extends Person{
         this.program = program;
     }
 
-    @Override
-    public String toString() {
-        return "Student{" +
-                "studentID=" + getId() +
-                ", studentName='" + getName() + '\'' +
-                ", program='" + getProgram() + '\'' +
-                '}';
-    }
 }

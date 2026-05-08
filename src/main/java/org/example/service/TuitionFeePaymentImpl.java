@@ -2,33 +2,77 @@ package org.example.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.example.model.TuitionFeePayment;
+import org.example.model.Tuition;
 
 
 public class TuitionFeePaymentImpl implements TuitionFeePayment {
-    private final double PRICE_PER_UNIT = 1000;
-    private final List<TuitionFeePayment> payments = new ArrayList<>();
+    private static final double PRICE_PER_UNIT = 1000;
+    private final List<Tuition> payments = new ArrayList<>();
 
-    public double calculateFees(int units, double discountRate){
+    @Override
+    public double calculateFee(int units, double discountRate) {
         double total = PRICE_PER_UNIT * units;
         if (discountRate > 0) {
             total = total - (total * discountRate);
         }
         return total;
     }
-    public void initializeTuition(int studentId, int units, double discountRate){
-        payments.removeif(p -> p.getStudentId() == s.studentId)
+
+    public void initializeTuition(int studentId, int units, double discountRate) {
+        payments.removeIf(p -> p.getStudentId() == studentId);
+        double totalFee = calculateFee(units, discountRate);
+        Tuition payment = new Tuition(studentId, totalFee);
+        payments.add(payment);
+        System.out.println("Student ID:" + studentId + "\nTotal Fee: PHP" + totalFee);
     }
 
-    public void makePayment(double amount){
-        balance = totalTuition - amount;
+    @Override
+    public boolean makePayment(int studentId, double amount) {
+        Tuition payment = findByStudentId(studentId);
+        if (payment == null) {
+            System.out.println("No Tuition record for Student: " + studentId);
+            return false;
+        }
+        if (amount <= 0) {
+            System.out.println("Payment Amount must be greater than 0");
+            return false;
+        }
+        payment.setAmountPaid(payment.getAmountPaid() + amount);
+        System.out.println("Paid: Php " + amount + "\nRemaining balance: " + payment.getRemainingBalance());
+        if (payment.isFullyPaid()) {
+            System.out.println("Account is Fully Paid");
+        }
+        return true;
+    }
+    @Override
+    public double getRemainingBalance(int studentId) {
+        Tuition payment = findByStudentId(studentId);
+        if (payment == null) {
+            System.out.println("No tuition record for Student: " + studentId);
+            return -1;
+        }
+        return payment.getRemainingBalance();
     }
 
-    public double getRemainingBalance(){
-        return balance;
+    @Override
+    public void showPaymentStatus(int studentId) {
+        Tuition payment = findByStudentId(studentId);
+        if(payment == null) {
+            System.out.println("No tuition record for Student: " + studentId);
+            return;
+        }
+        System.out.println("--- Tuition Status for Student ID " + studentId + " ---");
+        System.out.printf("Total Fee\t : PHP %.2f%n", payment.getTotalFee());
+        System.out.printf("Amount Paid\t : PHP %.2f%n", payment.getAmountPaid());
+        System.out.printf("Balance\t : PHP %.2f%n", payment.getRemainingBalance());
+        System.out.println("Status\t : " + (payment.isFullyPaid() ? "FULLY PAID" : "BALANCE DUE"));
     }
 
-    public boolean isFullyPaid(){
-        return balance == 0;
+    private Tuition findByStudentId(int studentId) {
+        for (Tuition p : payments) {
+            if (p.getStudentId() == studentId) return p;
+        }
+        return null;
     }
 }
+
