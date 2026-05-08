@@ -6,13 +6,16 @@ import java.util.List;
 public class Department {
     private String deptName;
     private String deptID;
+    private List<Section> sections;
 
     public Department() {
+        this.sections = new ArrayList<>();
     }
 
     public Department (String deptName, String deptID){
         this.deptName = deptName;
         this.deptID = deptID;
+        this.sections = new ArrayList<>();
     }
 
     public String getDeptName() {
@@ -29,6 +32,13 @@ public class Department {
 
     public void setDeptID(String deptID) {
         this.deptID = deptID;
+    }
+    public List<Section>getSections(){
+        return sections;
+    }
+
+    public void addSection (Section section){
+        sections.add(section);
     }
 
     @Override

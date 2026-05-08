@@ -12,7 +12,7 @@ public class CourseRegistrationImpl implements CourseRegistration{
         System.out.print("Enter Course Code: ");
         String courseCode = scan.nextLine();
         for (Course c : courses){
-            if(c.getCourseCode() == courseCode){
+            if(c.getCourseCode().equalsIgnoreCase(courseCode)){
                 System.out.print("Course ID [" + courseCode + "] Already exists");
                 return;
             }
@@ -46,7 +46,8 @@ public class CourseRegistrationImpl implements CourseRegistration{
                 System.out.print("Enter Program: ");
                 String program = scan.next();
                 System.out.print("Enter Course Name: ");
-                String name = scan.nextLine();
+                String name = scan.next();
+                scan.next();
                 System.out.println("Enter Course Units: ");
                 int units = scan.nextInt();
                 course.setCourseName(name);
@@ -61,7 +62,7 @@ public class CourseRegistrationImpl implements CourseRegistration{
         Course course = findById(courseCode);
         if (course != null){
             courses.remove(course);
-            System.out.println("Successfully removed Course [" + "]");
+            System.out.println("Successfully removed Course [" + courseCode + "]");
             return true;
         }
         System.out.println("Course code [" + courseCode + "] not found");
@@ -76,7 +77,7 @@ public class CourseRegistrationImpl implements CourseRegistration{
     @Override
     public Course findById(String id) {
         for (Course c : courses){
-            if(c.getCourseCode().toUpperCase().equals(id)) return c;
+            if(c.getCourseCode().equalsIgnoreCase(id)) return c;
         }
         return null;
     }

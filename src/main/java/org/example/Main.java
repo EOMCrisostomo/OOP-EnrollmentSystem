@@ -10,12 +10,26 @@ public class Main {
     public static void main(String[] args) {
 // + public | - private | # protected | ~ package private
     Scanner scan = new Scanner(System.in);
-        CampusRegistrar campusRegistrar = new CampusRegistrar(new StudentRegistrationimpl(), new CourseRegistrationImpl(), new InstructorRegisImpl(), new EnrollmentServiceImpl(), new TuitionFeePaymentImpl());
+        StudentRegistrationimpl sRegis = new StudentRegistrationimpl();
+
+        EnrollmentServiceImpl eService =
+                new EnrollmentServiceImpl(sRegis);
+
+        InstructorRegisImpl iRegis =
+                new InstructorRegisImpl(eService.getAllSections());
+
+        CampusRegistrar campusRegistrar = new CampusRegistrar(
+                sRegis,
+                new CourseRegistrationImpl(),
+                iRegis,
+                eService,
+                new TuitionFeePaymentImpl()
+        );
         Student s = new Student();
         Instructor i = new Instructor();
         boolean end = false;
         do {
-            System.out.print("\n[1] = Course\n[2] = Student\n[3] = Instructor \n[4] = Exit\nChoice: ");
+            System.out.print("\n[1] = Course\n[2] = Student\n[3] = Instructor \n[4] = Department \n[5] = Enrollement \n[6] = Exit\nChoice: ");
             int start = scan.nextInt();
             int choice;
 
@@ -106,15 +120,15 @@ public class Main {
                             case 5:
                                 System.out.println("-==Assign Instructor to Section==-");
                                 System.out.print("Enter Instructor ID: ");
-                                int id = scan.nextInt();
+                                int instructorId = scan.nextInt();
                                 System.out.print("Enter Section Code: ");
                                 int code = scan.nextInt();
-                                campusRegistrar.assignInstuctor(id, code);
+                                campusRegistrar.assignInstuctor(instructorId, code);
                                 break;
                             case 6:
-                                System.out.println("Enter Instructor ID: ");
-                                id = scan.nextInt();
-                                campusRegistrar.instructordetails(id);
+                                System.out.print("Enter Instructor ID: ");
+                                instructorId = scan.nextInt();
+                                campusRegistrar.instructordetails(instructorId);
                                 break;
                             case 7:
                                 i.mainTask();
@@ -125,8 +139,48 @@ public class Main {
                         }
                     }
                     break;
-
                 case 4:
+                    back = false;
+                    while (!back) {
+                        System.out.println("\n[1] Add Department \n[2] Add Section \n[3] View All Departments \n[4] View Specific Department\n[5] Back\nEnter Choice: ");
+                        choice = scan.nextInt();
+                        switch (choice){
+                            case 1:
+                                campusRegistrar.addDepartment();
+                                break;
+                            case 2:
+                                campusRegistrar.addSection();
+                                break;
+                            case 3:
+                                campusRegistrar.viewDepartmentHierarchy();
+                                break;
+                            case 4:
+                                System.out.print("Enter Department ID: ");
+                                String deptID = scan.next();
+                                campusRegistrar.viewSpecificDepartmentHierarchy(deptID);
+                                break;
+                            case 5:
+                                back = true;
+                                break;
+                        }
+                    }
+                    break;
+                case 5:
+                    back = false;
+                    while (!back){
+                        System.out.print("\n[1] Enroll Student to Section \n[2] Back\nEnter Choice: ");
+                        choice = scan.nextInt();
+                        switch (choice){
+                            case 1:
+                                campusRegistrar.enrollStudentinSection();
+                                break;
+                            case 2:
+                                back = true;
+                                break;
+                        }
+                    }
+                    break;
+                case 6:
                     System.out.println("Are you sure you want to exti the code? \nAnswer(0/1): ");
                     int ender = scan.nextInt();
                     if(ender == 0){

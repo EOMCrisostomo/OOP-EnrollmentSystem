@@ -80,22 +80,26 @@ public class CampusRegistrar {
         iRegis.getInstructorDetails(id);
     }
 // Enrollement Service
-    public boolean enrollStudentinSection(int studentId, String sectionCode){
-        eService.enrollStudentinSection(studentId, sectionCode);
+    public boolean enrollStudentinSection(){
+        eService.enrollStudentinSection();
         return true;
     }
+//    Department and Section
     public void viewDepartmentHierarchy(){
         eService.viewDepartmentHierarchy();
     }
-    public void viewDepartmentHierarchy(String deptID){
-        eService.viewDepartmentHierarchy(deptID);
+    public void viewSpecificDepartmentHierarchy(String deptID){
+        eService.viewSpecificDepartmentHierarchy(deptID);
     }
-    public void addDepartment(Department department){
-        eService.addDepartment(department);
+    public void addDepartment(){
+        eService.addDepartment();
     }
-    public void addSection(Section section){
-        eService.addSection(section);
+    public void addSection(){
+        eService.addSection();
     }
+
+//    Payment
+
 
 
 }

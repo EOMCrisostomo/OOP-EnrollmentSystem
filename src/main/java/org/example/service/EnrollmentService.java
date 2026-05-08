@@ -4,10 +4,10 @@ import org.example.model.Section;
 import java.util.List;
 
 public interface EnrollmentService {
-    boolean enrollStudentinSection(int studentId, String sectionCode);
+    boolean enrollStudentinSection();
     void viewDepartmentHierarchy();
-    void viewDepartmentHierarchy(String deptID);
-    void addDepartment(Department department);
-    void addSection(Section section);
+    void viewSpecificDepartmentHierarchy(String deptID);
+    void addDepartment();
+    void addSection();
     List<Department> getAllDepartments();
 }

@@ -10,7 +10,11 @@ import java.util.Scanner;
 public class InstructorRegisImpl implements InstructorRegis{
     Scanner scan = new Scanner(System.in);
     private final ArrayList<Instructor> instructors = new ArrayList();
-    private List<Section> allSections;
+    private final List<Section> allSections;
+
+    public InstructorRegisImpl(List<Section> allSections){
+        this.allSections = allSections;
+    }
 
     public void addInstructor (){
         System.out.print("Enter Instructor ID: ");
@@ -23,7 +27,7 @@ public class InstructorRegisImpl implements InstructorRegis{
         }
         System.out.print("Enter Instructor Name: ");
         String name = scan.next();
-        System.out.print("Enter Course: ");
+        System.out.print("Enter course taught by Instructor: ");
         String course = scan.next();
         Instructor instructor = new Instructor(id, name, course);
         instructors.add(instructor);
@@ -57,7 +61,6 @@ public class InstructorRegisImpl implements InstructorRegis{
             }
         }
     }
-
     public void updateInstructor (int id){
         Instructor instructor = findById(id);
         if (instructor == null){

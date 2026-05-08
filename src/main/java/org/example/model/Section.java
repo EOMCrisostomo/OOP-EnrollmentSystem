@@ -82,7 +82,7 @@ public class Section {
 
     @Override
     public String toString() {
-        return String.format("Section{code='%s', name='%s', capacity=%d/%d, dept='%s'",
+        return String.format("Section{code='%d', name='%s', capacity=%d/%d, dept='%s'",
                 sectionCode, section, enrolledStudents.size(), maxCap, deptID);
     }
 }
