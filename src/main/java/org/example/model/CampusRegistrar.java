@@ -99,7 +99,19 @@ public class CampusRegistrar {
     }
 
 //    Payment
-
+    public void initializeTuition(int studentId, int units, double discountRate){
+        tPay.initializeTuition(studentId, units, discountRate);
+    }
+    public boolean makePayment(int studentId, double amount){
+        tPay.makePayment(studentId, amount);
+        return true;
+    }
+    public double getRemainingBalance(int studentId){
+        return tPay.getRemainingBalance(studentId);
+    }
+    public void showPaymentStatus(int studentId){
+        tPay.showPaymentStatus(studentId);
+    }
 
 
 }

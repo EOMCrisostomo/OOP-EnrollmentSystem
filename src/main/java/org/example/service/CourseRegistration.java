@@ -8,7 +8,6 @@ public interface CourseRegistration {
     void displayAll();
     void updateCourse(String courseCode);
     boolean removeCourse(String courseCode);
-    List<Course> getAllCourses();
     Course findById(String id);
 
 }

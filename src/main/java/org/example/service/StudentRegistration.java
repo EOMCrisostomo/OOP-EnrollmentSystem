@@ -6,7 +6,6 @@ public interface StudentRegistration {
     void displayAll();
     void updateStudent(int id);
     Boolean removeStudent(int id);
-    List<Student> getAllStudents();
     Student findById(int id);
 
 }

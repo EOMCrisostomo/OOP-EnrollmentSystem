@@ -4,8 +4,7 @@ import org.example.model.Student;
 import org.example.service.*;
 import org.example.model.CampusRegistrar;
 
-import java.util.Scanner;//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 // + public | - private | # protected | ~ package private
@@ -29,7 +28,7 @@ public class Main {
         Instructor i = new Instructor();
         boolean end = false;
         do {
-            System.out.print("\n[1] = Course\n[2] = Student\n[3] = Instructor \n[4] = Department \n[5] = Enrollement \n[6] = Exit\nChoice: ");
+            System.out.print("\n[1] = Course\n[2] = Student\n[3] = Instructor \n[4] = Department \n[5] = Enrollment \n[6] = Payment \n[7] = Exit\nChoice: ");
             int start = scan.nextInt();
             int choice;
 
@@ -181,6 +180,44 @@ public class Main {
                     }
                     break;
                 case 6:
+                    back = false;
+                    while (!back) {
+                        System.out.print("\n[1] Calculate Student Tuition \n[2] Make Payment \n[3] View Remaining Balance \n[4] View Payment Status\n[5] Back\nEnter Choice: ");
+                        choice = scan.nextInt();
+                        switch (choice){
+                            case 1:
+                                System.out.print("Enter Student ID: ");
+                                int id = scan.nextInt();
+                                System.out.print("Enter Student's total Units: ");
+                                int unit = scan.nextInt();
+                                System.out.print("Enter Discount Rate: ");
+                                double discountRate = scan.nextDouble();
+                                campusRegistrar.initializeTuition(id, unit, discountRate);
+                                break;
+                            case 2:
+                                System.out.print("Enter Student ID: ");
+                                id = scan.nextInt();
+                                System.out.print("Enter Amount to be Paid: ");
+                                double amount = scan.nextDouble();
+                                campusRegistrar.makePayment(id, amount);
+                                break;
+                            case 3:
+                                System.out.print("Enter Student ID: ");
+                                id = scan.nextInt();
+                                campusRegistrar.getRemainingBalance(id);
+                                break;
+                            case 4:
+                                System.out.print("Enter Student ID: ");
+                                id = scan.nextInt();
+                                campusRegistrar.showPaymentStatus(id);
+                                break;
+                            case 5:
+                                back = true;
+                                break;
+                        }
+                    }
+                    break;
+                case 7:
                     System.out.println("Are you sure you want to exti the code? \nAnswer(0/1): ");
                     int ender = scan.nextInt();
                     if(ender == 0){

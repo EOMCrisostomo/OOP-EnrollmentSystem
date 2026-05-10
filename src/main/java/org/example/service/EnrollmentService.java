@@ -9,5 +9,4 @@ public interface EnrollmentService {
     void viewSpecificDepartmentHierarchy(String deptID);
     void addDepartment();
     void addSection();
-    List<Department> getAllDepartments();
 }

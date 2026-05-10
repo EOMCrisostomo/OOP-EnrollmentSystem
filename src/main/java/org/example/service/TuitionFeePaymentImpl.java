@@ -27,6 +27,18 @@ public class TuitionFeePaymentImpl implements TuitionFeePayment {
     }
 
     @Override
+    public double getRemainingBalance(int studentId) {
+        Tuition payment = findByStudentId(studentId);
+        if (payment == null){
+            System.out.println("No Tuition Record For Student [" + studentId + "]");
+            return 0;
+        }
+        double balance = payment.getRemainingBalance();
+        System.out.println("Remaining balance for Student [" + studentId + "]: PHP" + balance);
+        return balance;
+    }
+
+    @Override
     public boolean makePayment(int studentId, double amount) {
         Tuition payment = findByStudentId(studentId);
         if (payment == null) {
@@ -38,22 +50,12 @@ public class TuitionFeePaymentImpl implements TuitionFeePayment {
             return false;
         }
         payment.setAmountPaid(payment.getAmountPaid() + amount);
-        System.out.println("Paid: Php " + amount + "\nRemaining balance: " + payment.getRemainingBalance());
+        System.out.println("Paid: PHP " + amount + "\nRemaining balance: " + payment.getRemainingBalance());
         if (payment.isFullyPaid()) {
             System.out.println("Account is Fully Paid");
         }
         return true;
     }
-    @Override
-    public double getRemainingBalance(int studentId) {
-        Tuition payment = findByStudentId(studentId);
-        if (payment == null) {
-            System.out.println("No tuition record for Student: " + studentId);
-            return -1;
-        }
-        return payment.getRemainingBalance();
-    }
-
     @Override
     public void showPaymentStatus(int studentId) {
         Tuition payment = findByStudentId(studentId);
