@@ -10,20 +10,13 @@ public class StudentRegistrationimpl implements StudentRegistration{
     Scanner scan = new Scanner(System.in);
     private final ArrayList<Student> students = new ArrayList();
 
-    public void addStudent (){
-        System.out.print("Enter Student ID: ");
-        int id = scan.nextInt();
-        scan.nextLine();
+    public void addStudent (int id, String name, String program){
         for (Student s : students){
             if (s.getId() == id){
                 System.out.println("Student ID [" + id + "] Already Exists!");
                 return;
             }
         }
-        System.out.print("Enter Student Name: ");
-        String name = scan.nextLine();
-        System.out.print("Enter Student Program: ");
-        String program = scan.nextLine();
         Student student = new Student(id, name, program);
         students.add(student);
         System.out.println("Successfully added student: " + student);

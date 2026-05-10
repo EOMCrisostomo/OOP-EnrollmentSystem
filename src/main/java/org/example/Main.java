@@ -70,7 +70,13 @@ public class Main {
                         choice = scan.nextInt();
                         switch (choice) {
                             case 1:
-                                campusRegistrar.addStudent();
+                                System.out.print("Enter Student ID: ");
+                                int id = scan.nextInt();
+                                System.out.print("Enter Student Name: ");
+                                String name = scan.next();
+                                System.out.print("Enter Student Program: ");
+                                String program = scan.next();
+                                campusRegistrar.addStudent(id, name, program);
                                 break;
                             case 2:
                                 campusRegistrar.displayStudents();
@@ -171,7 +177,11 @@ public class Main {
                         choice = scan.nextInt();
                         switch (choice){
                             case 1:
-                                campusRegistrar.enrollStudentinSection();
+                                System.out.println("Enter Student ID: ");
+                                int id = scan.nextInt();
+                                System.out.println("Enter Section Code: ");
+                                int code = scan.nextInt();
+                                campusRegistrar.enrollStudentinSection(id, code);
                                 break;
                             case 2:
                                 back = true;

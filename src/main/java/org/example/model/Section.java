@@ -62,7 +62,7 @@ public class Section {
         this.instructor = instructor;
     }
 
-    public List<Student> getEnrolledStudents() {
+    public List<Student>getEnrolledStudents() {
         return enrolledStudents;
     }
 

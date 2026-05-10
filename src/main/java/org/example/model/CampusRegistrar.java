@@ -20,8 +20,8 @@ public class CampusRegistrar {
         this.eService = eService;
     }
 // Student
-    public void addStudent(){
-        registration.addStudent();
+    public void addStudent(int id, String name, String program){
+        registration.addStudent(id, name, program);
     }
 
     public void displayStudents(){
@@ -80,8 +80,8 @@ public class CampusRegistrar {
         iRegis.getInstructorDetails(id);
     }
 // Enrollement Service
-    public boolean enrollStudentinSection(){
-        eService.enrollStudentinSection();
+    public boolean enrollStudentinSection(int id, int code){
+        eService.enrollStudentInSection(id, code);
         return true;
     }
 //    Department and Section

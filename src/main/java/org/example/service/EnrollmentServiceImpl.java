@@ -4,6 +4,7 @@ import org.example.model.Department;
 import org.example.model.Section;
 import org.example.model.Student;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -20,33 +21,30 @@ public class EnrollmentServiceImpl implements EnrollmentService {
     public List<Section>getAllSections(){
         return allSections;
     }
+
     @Override
-    public boolean enrollStudentinSection() {
-        System.out.print("Enter Student ID: ");
-        int studentId = scan.nextInt();
-        Student student = sRegis.findById(studentId);
+    public boolean enrollStudentInSection(int id, int code) {
+        Student student = sRegis.findById(id);
         if (student == null){
-            System.out.println("Student ID [" + studentId + "] not found");
+            System.out.println("Student ID [" + id + "] not found");
             return false;
         }
-        System.out.print("Enter Section code: ");
-        int code = scan.nextInt();
         Section section = findSectionById(code);
         if (section == null){
             System.out.println("Section [" + code + "] not Found");
             return false;
         } if (section.isFull()) {
-            System.out.println("Unable to add Student [" + studentId + "] to Section [" + code + "], Section is full " + section.getCurrentEnrollment() + "/" + section.getMaxCap());
+            System.out.println("Unable to add Student [" + id + "] to Section [" + code + "], Section is full " + section.getCurrentEnrollment() + "/" + section.getMaxCap());
             return false;
         }
         for (Student s: section.getEnrolledStudents()){
-            if (s.getId() == studentId){
-                System.out.println("Student [" + studentId + "] is already enrolled in [" + code + "]");
+            if (s.getId() == id){
+                System.out.println("Student [" + id + "] is already enrolled in [" + code + "]");
                 return false;
             }
         }
         section.addStudent(student);
-        System.out.println("Student [" + studentId + "] Successfully added to Section [" + code + "]");
+        System.out.println("Student [" + id + "] Successfully added to Section [" + code + "]");
         return true;
     }
 
@@ -87,15 +85,15 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             }
         }
         System.out.print("Enter Department Name: ");
-        String deptname = scan.nextLine();
-        Department department = new Department(deptname, dept);
+        String deptName = scan.nextLine();
+        Department department = new Department(deptName, dept);
         departments.add(department);
         System.out.println("Successfully Added new Department |" + department);
     }
 
     @Override
     public void addSection() {
-        System.out.print("Enter Section Department ID: ");
+        System.out.print("Enter Department ID: ");
         String dept = scan.nextLine();
         Department department = findDepartmentById(dept);
         if(department == null){
@@ -111,10 +109,10 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             }
         }
         System.out.print("Enter Section Name: ");
-        String secname = scan.next();
-        System.out.print("Enter Max Capacity: ");
+        String secName = scan.nextLine();
+        System.out.println("Enter Section Max Capacity: ");
         int cap = scan.nextInt();
-        Section section = new Section(code, secname, cap, dept);
+        Section section = new Section(code, secName, cap, dept);
         department.addSection(section);
         allSections.add(section);
     }
@@ -162,5 +160,12 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             if(s.getSectionCode() == code) return s;
         }
         return null;
+    }
+
+    public void addDepartment(Department department) {
+        departments.add(department);
+    }
+    public void addSection(Section section) {
+        allSections.add(section);
     }
 }

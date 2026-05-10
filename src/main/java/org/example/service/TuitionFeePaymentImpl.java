@@ -49,6 +49,10 @@ public class TuitionFeePaymentImpl implements TuitionFeePayment {
             System.out.println("Payment Amount must be greater than 0");
             return false;
         }
+        if (amount > payment.getRemainingBalance()){
+            System.out.println("Payment Amount is greater than Student Balance");
+            return false;
+        }
         payment.setAmountPaid(payment.getAmountPaid() + amount);
         System.out.println("Paid: PHP " + amount + "\nRemaining balance: " + payment.getRemainingBalance());
         if (payment.isFullyPaid()) {
